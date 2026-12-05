@@ -1,51 +1,61 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+
+interface Skill {
+    name: string
+    level: string
+}
+
+interface skillCategories {
+    title: string
+    subtitle: string
+    skills: Skill[]
+}
 
 const Skills = () => {
-    const [activeIndex, setActiveIndex] = useState(0);
-
-    const skillCategories = [
+    const [activeIndex, setActiveIndex] = useState<number | null>(0);
+    const skillCategories: skillCategories[] = [
         {
-            title: 'Lorem, ipsum dolor',
-            subtitle: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit.',
+            title: '01 Front-End Development',
+            subtitle: 'Building modern, responsive interfaces',
             skills: [
-                {name: "Lorem ipsum", level: '90%'},
-                {name: "Lorem ipsum", level: '85%'},
-                {name: "Lorem ipsum", level: '70%'},
-                {name: "Lorem ipsum", level: '80%'},
+                {name: "HTML & CSS", level: '90%'},
+                {name: "JavaScript", level: '70%'},
+                {name: "React", level: '60%'},
+                {name: "TypeScript", level: '55%'},
             ]
         },
         {
-            title: 'Lorem, ipsum dolor',
-            subtitle: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit.',
+            title: '02 CMS & Web Platforms',
+            subtitle: '8 years of client delivery',
             skills: [
-                {name: "Lorem ipsum", level: '90%'},
-                {name: "Lorem ipsum", level: '85%'},
-                {name: "Lorem ipsum", level: '70%'},
-                {name: "Lorem ipsum", level: '80%'},
+                {name: "WordPress & Elementor", level: '95%'},
+                {name: "WooCommerce", level: '85%'},
+                {name: "Shopify", level: '70%'},
+                {name: "Squarespace & Wix", level: '80%'},
             ]
         },
         {
-            title: 'Lorem, ipsum dolor',
-            subtitle: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit.',
+            title: '03 Design & Tooling',
+            subtitle: 'From design to production',
             skills: [
-                {name: "Lorem ipsum", level: '90%'},
-                {name: "Lorem ipsum", level: '85%'},
-                {name: "Lorem ipsum", level: '70%'},
-                {name: "Lorem ipsum", level: '80%'},
+                {name: "Tailwind CSS", level: '75%'},
+                {name: "SASS & Bootstrap", level: '80%'},
+                {name: "Photoshop & Illustrator", level: '80%'},
+                {name: "Git & GitHub", level: '65%'},
             ]
         }
     ]
   return (
-    <div className='w-full max-w-5xl mx-auto px-8 md:px-16 py-20 relative z-10'>
+    <div id='skills' className='w-full max-w-5xl mx-auto px-8 md:px-16 py-20 relative z-10'>
         <div className='mb-16' data-aos='fade-up'>
-            <span className='text-xs font-medium tracking-widest text-neutral-500 uppercase block mb-20'>
-                My Experience
+            <span className='text-xs font-medium tracking-widest text-neutral-500 uppercase block mb-2'>
+                What I Work With
             </span>
             <h2 className='text-3xl md:text-4xl font-light text-neutral-100'>
-                Skills & <span className='font-medium text-white'>Technolories</span>
+                Skills & <span className='font-medium text-white'>Technologies</span>
             </h2>
         </div>
-        <div className='space-y-4' date-aos='fade-up'>
+        <div className='space-y-4' data-aos='fade-up'>
             {skillCategories.map((cat, index)=>{
                 const isOpen = activeIndex === index;
                 return(

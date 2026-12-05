@@ -1,15 +1,21 @@
-import { useSpring, useTransform, motion } from 'framer-motion'
-import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { useSpring, useTransform, motion, type SpringOptions } from 'framer-motion'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import Header from './Header'
 //import Spline from '@splinetool/react-spline'
 
 const Spline = lazy(()=> import('@splinetool/react-spline'))
 
-function Spotlight({className, size=100, springOptions = {bounce: 0} }){
+interface SpotlightProps {
+    className?: string
+    size?: number
+    springOptions?: SpringOptions
+}
 
-    const containerRef = useRef(null)
-    const [isHoverd, setIsHovered] = useState(false)
-    const[parentElement, setParentElement] = useState(null)
+function Spotlight({className, size=100, springOptions = {bounce: 0} }: SpotlightProps){
+
+    const containerRef = useRef<HTMLDivElement | null>(null)
+    const [isHovered, setIsHovered] = useState(false)
+    const[parentElement, setParentElement] = useState<HTMLElement | null>(null)
 
     const mouseX = useSpring(0, springOptions)
     const mouseY = useSpring(0, springOptions)
@@ -30,7 +36,7 @@ function Spotlight({className, size=100, springOptions = {bounce: 0} }){
         }
     }, [])
 
-    const handleMouseMove = useCallback((event)=>{
+    const handleMouseMove = useCallback((event: MouseEvent)=>{
         if(!parentElement) return
         const {left, top} = parentElement.getBoundingClientRect()
         mouseX.set(event.clientX - left)
@@ -39,14 +45,18 @@ function Spotlight({className, size=100, springOptions = {bounce: 0} }){
 
     useEffect(()=>{
         if(!parentElement) return
+
+        const handleMouseEnter = () => setIsHovered(true)
+        const handleMouseLeave = () => setIsHovered(false)
+
         parentElement.addEventListener('mousemove', handleMouseMove)
-        parentElement.addEventListener('mouseenter', () => setIsHovered(true))
-        parentElement.addEventListener('mouseleave', () => setIsHovered(false))
+        parentElement.addEventListener('mouseenter', () => handleMouseEnter)
+        parentElement.addEventListener('mouseleave', () => handleMouseLeave)
 
         return ()=>{
         parentElement.removeEventListener('mousemove', handleMouseMove)
-        parentElement.removeEventListener('mouseenter', () => setIsHovered(true))
-        parentElement.removeEventListener('mouseleave', () => setIsHovered(false))
+        parentElement.removeEventListener('mouseenter', () => handleMouseEnter)
+        parentElement.removeEventListener('mouseleave', () => handleMouseLeave)
 
         }
     }, [parentElement, handleMouseMove])
@@ -56,7 +66,7 @@ function Spotlight({className, size=100, springOptions = {bounce: 0} }){
         <motion.div
             ref={containerRef}
             className={`pointer-events-none absolute rounded-full bg-white/30
-                mix-blend-screen blur-2xl transition-opacity duration-500 ${isHoverd ? 'opacity-100' : 'opacity-0'}
+                mix-blend-screen blur-2xl transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}
                 ${className}`} style={{width: size, height: size, left: spotlightLeft, top: spotlighttop, zIndex: 5}}
         ></motion.div>
     )
@@ -64,16 +74,16 @@ function Spotlight({className, size=100, springOptions = {bounce: 0} }){
 
 const Hero = () => {
   return (
-   <div className='relative w-full min-h-screen text-neutral-200 overflow-hidden flex items-center p-8 md:p-16 bg-trsnaparent'>
+   <div className='relative w-full min-h-screen text-neutral-200 overflow-hidden flex items-center p-8 md:p-16 bg-transparent'>
     <Spotlight size={350} />
     <Header />
 
-    <div className='relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 w-full max-w-7xl mx-auto items-center
+    <div id='home' className='relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 w-full max-w-7xl mx-auto items-center
     mt-18 md:mt-0 lg:mt-0'>
         <div className='lg:col-span-5 flex flex-col space-y-6'>
             <div className='space-y-2'>
                 <span className='text-xs font-medium tracking-widest text-neutral-500 uppercase'>
-                    3D Experience
+                    Front-End Developer
                 </span>
                 <h1 className='text-4xl md:text-5xl font-light tracking-tight
                 text-neutral-100 leading-tight'>
@@ -81,7 +91,7 @@ const Hero = () => {
                 </h1>
             </div>
             <p className='text-sm md:text-base text-neutral-400 leading-relaxed max-w-md font-light'>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem facere adipisci quibusdam distinctio impedit, accusamus corporis cum tenetur officia numquam
+                Front-end developer with 8 years of experience building websites for clients across the US, Canada, UK and Australia. I build fast, responsive interfaces with React, TypeScript and Tailwind CSS.
             </p>
 
             <div className='pt-2'>

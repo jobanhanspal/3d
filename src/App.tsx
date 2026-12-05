@@ -21,7 +21,7 @@ function App() {
   return (
     <div className='relative w-full min-h-screen bg-neutral-950 text-neutral-200 overflow-hidden'>
       <div className='fixed inset-0 z-0 pointer-events-none'>
-        <TechGridPattern color='rgba(255, 255, 255, 0.04)' backgroundColor='transparent' className={"custom"}/>
+        <TechGridPattern color='rgba(255, 255, 255, 0.04)' backgroundColor='transparent'/>
       </div>
       <div className='relative z-10'>
         <Hero />

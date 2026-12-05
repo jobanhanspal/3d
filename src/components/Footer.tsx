@@ -9,14 +9,14 @@ const Footer = () => {
                 <div className='flex flex-col items-center md:items-start justify-between gap-6'>
                     <div className='flex flex-col items-center md:items-start space-y-1'>
                         <span className='text-sm font-medium tracking-wider text-white'>
-                            WEB <span className='font-light text-neutral-400'>ART</span>
+                            JOBANJIT <span className='font-light text-neutral-400'>SINGH</span>
                         </span>
                         <p className='text-xs text-neutral-500 font-light'>
-                            Lorem ipsum dolor sit smet consectetur
+                            Front-End Developer · React · TypeScript
                         </p>
                     </div>
                 <div className='flex items-center space-x-6 text-sm font-light text-neutral-400'>
-                    <a href="#"
+                    <a href="https://github.com/jobanhanspal"
                     target="_blank"
                     rel="noopener noreferrer"
                     className='hover:text-white transition-colors duration-200'>
@@ -28,7 +28,7 @@ const Footer = () => {
                     className='hover:text-white transition-colors duration-200'>
                         Linkedin
                     </a>
-                    <a href="#"
+                    <a href="mailto:joban.hanspal@gmail.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className='hover:text-white transition-colors duration-200'>
@@ -43,7 +43,7 @@ const Footer = () => {
                         &copy; {currentYear} All rights reserved.
                     </p>
                     <p className='text-[11px] font-mono text-neutral-600 tracking-widest'>
-                        DESIGNED & CODED WITH PASSION
+                        BUILT WITH REACT, TYPESCRIPT & TAILWIND
                     </p>
                 </div>
 

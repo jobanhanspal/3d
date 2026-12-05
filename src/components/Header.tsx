@@ -23,7 +23,7 @@ const Header = () => {
     <>
       <header className='fixed top-0 left-0 w-full z-50 flex bg-black/15 justify-between items-center px-6 py-6 md:px-12'>
         <div className='flex items-center gap-2 text-xl font-bold tracking-wider'>
-            <span>Website</span>
+            <span>Jobanjit</span>
         </div>
         <nav className='hidden md:flex items-center gap-8 text-xs font-semibold tracking-widest'>
             {navLinks.map((link) => <a key={link.name} href={link.href}

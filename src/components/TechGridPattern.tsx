@@ -1,9 +1,16 @@
 import {motion} from 'framer-motion';
 
+
+interface TechGridPatternProps {
+    color?: string
+    backgroundColor?: string
+    className?: string
+}
+
 const TechGridPattern = ({color = 'rgba(255, 255, 255, 0.5)',
     backgroundColor = 'transparent', 
     className,
-}) => {
+}: TechGridPatternProps) => {
     
   return (
     <div className={`relative h-full w-full overflow-hidden ${className || ''}`}

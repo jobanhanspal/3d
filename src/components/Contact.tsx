@@ -1,13 +1,20 @@
-import React, { useState } from 'react'
+import { useState, type FormEvent } from 'react'
+
+interface FormData {
+    name: string
+    email: string
+    message: string
+}
 
 const Contact = () => {
-    const [formData, setFormData] = useState({name: '', email: '', message: ''});
+    const [formData, setFormData] = useState<FormData>({name: '', email: '', message: ''});
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-    };
+    const handleSubmit = (e: Parameters<NonNullable<React.ComponentProps<'form'>['onSubmit']>
+>[0]) => {
+    e.preventDefault()
+}
   return (
-    <div className='w-full max-w-7xl mx-auto px-8 md:px-16 py-24 relative z-10'>
+    <div id='contact' className='w-full max-w-7xl mx-auto px-8 md:px-16 py-24 relative z-10'>
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-16 items-start'>
             <div className='lg:col-span-5 space-y-6' data-aos='fade-right'>
                 <div>
@@ -20,12 +27,11 @@ const Contact = () => {
                     </h2>
                 </div>
                 <p className='text-sm md:text-base text-neutral-400 font-light leading-relaxed max-w-sm'>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Beatae similique corporis vel id quae commodi, praesentium sapiente porro eum quaerat? Illum, necessitatibus saepe quibusdam dignissimos cum accusamus ipsum ea corrupti!
-                </p>
+                    I'm open to front-end and software engineering opportunities. If you have a role, a project or just a question, send me a message and I'll get back to you.</p>
                 <div className='pt-6 space-y-4 text-sm font-light text-neutral-400'>
                     <div className='flex items-center space-x-3'>
                         <span className='text-neutral-600 font-mono'>[email]</span>
-                        <a href="#" className='hover:text-white transition-colors'>your-email@gmail.com</a>
+                        <a href="mailto:joban.hanspal@gmail.com" className='hover:text-white transition-colors'>joban.hanspal@gmail.com</a>
                     </div>
                     <div className='flex items-center space-x-3'>
                         <span className='text-neutral-600 font-mono'>[location]</span>
@@ -34,11 +40,11 @@ const Contact = () => {
                 </div>
             </div>
 
-            <div className='lg:col-span-7' data-aos-delay='200'>
+            <div className='lg:col-span-7' data-aos='fade-up' data-aos-delay='200'>
                 <form onSubmit={handleSubmit} className='space-y-6'>
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
                         <div className='space-y-2'>
-                            <label className='text-xs font-mono text-neutral-500 uppercase'>Name</label>
+                            <label htmlFor="name" className='text-xs font-mono text-neutral-500 uppercase'>Name</label>
                             <input type="text" required value={formData.name}
                             onChange={(e)=> setFormData({...formData, name:e.target.value})}
                             className='w-full bg-neutral-900/30 backdrop-blur-md border border-neutral-800/80
@@ -47,21 +53,21 @@ const Contact = () => {
                             />
                         </div>
                         <div className='space-y-2'>
-                            <label className='text-xs font-mono text-neutral-500 uppercase'>Email Address</label>
+                            <label htmlFor="email" className='text-xs font-mono text-neutral-500 uppercase'>Email Address</label>
                             <input type="email" required value={formData.email}
                             onChange={(e)=> setFormData({...formData, email:e.target.value})}
                             className='w-full bg-neutral-900/30 backdrop-blur-md border border-neutral-800/80
-                            rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neuttal-600 focus:outline-none
+                            rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neutral-600 focus:outline-none
                             focus:border-neutral-600 transition-colors' placeholder='John@example.com'
                             />
                         </div>
                         </div>
                         <div className='space-y-2'>
-                            <label className='text-xs font-mono text-neutral-500 uppercase'>Message</label>
-                            <textarea rows="5" required value={formData.message}
+                            <label htmlFor="message" className='text-xs font-mono text-neutral-500 uppercase'>Message</label>
+                            <textarea rows={5} required value={formData.message}
                             onChange={(e)=> setFormData({...formData, message:e.target.value})}
                             className='w-full bg-neutral-900/30 backdrop-blur-md border border-neutral-800/80
-                            rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neuttal-600 focus:outline-none
+                            rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neutral-600 focus:outline-none
                             focus:border-neutral-600 transition-colors' placeholder='Tell me about your project...'
                             />
                         </div>
