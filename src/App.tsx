@@ -5,6 +5,9 @@ import TechGridPattern from './components/TechGridPattern'
 import Hero from './components/Hero'
 import Certificate from './components/Certificate'
 import Skills from './components/Skills'
+import About from './components/About'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 
 function App() {
   
@@ -24,6 +27,9 @@ function App() {
         <Hero />
         <Certificate />
         <Skills />
+        <About />
+        <Contact />
+        <Footer />
       </div>
     </div>
   )

@@ -1,0 +1,90 @@
+import React, { useState } from 'react'
+
+const Contact = () => {
+    const [formData, setFormData] = useState({name: '', email: '', message: ''});
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+    };
+  return (
+    <div className='w-full max-w-7xl mx-auto px-8 md:px-16 py-24 relative z-10'>
+        <div className='grid grid-cols-1 lg:grid-cols-12 gap-16 items-start'>
+            <div className='lg:col-span-5 space-y-6' data-aos='fade-right'>
+                <div>
+                    <span className='text-xs font-medium tracking-widest text-neutral-500 uppercase block mb-2'>
+                        Get In Touch
+                    </span>
+                    <h2 className='text-4xl md:text-5xl font-light text-neutral-100 leading-tight'>
+                        Let's Create <br />
+                        <span className='font-medium text-white'>Something New</span>
+                    </h2>
+                </div>
+                <p className='text-sm md:text-base text-neutral-400 font-light leading-relaxed max-w-sm'>
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Beatae similique corporis vel id quae commodi, praesentium sapiente porro eum quaerat? Illum, necessitatibus saepe quibusdam dignissimos cum accusamus ipsum ea corrupti!
+                </p>
+                <div className='pt-6 space-y-4 text-sm font-light text-neutral-400'>
+                    <div className='flex items-center space-x-3'>
+                        <span className='text-neutral-600 font-mono'>[email]</span>
+                        <a href="#" className='hover:text-white transition-colors'>your-email@gmail.com</a>
+                    </div>
+                    <div className='flex items-center space-x-3'>
+                        <span className='text-neutral-600 font-mono'>[location]</span>
+                        <span className='text-neutral-600 font-mono'>Remote / Worldwide</span>
+                    </div>
+                </div>
+            </div>
+
+            <div className='lg:col-span-7' data-aos-delay='200'>
+                <form onSubmit={handleSubmit} className='space-y-6'>
+                    <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+                        <div className='space-y-2'>
+                            <label className='text-xs font-mono text-neutral-500 uppercase'>Name</label>
+                            <input type="text" required value={formData.name}
+                            onChange={(e)=> setFormData({...formData, name:e.target.value})}
+                            className='w-full bg-neutral-900/30 backdrop-blur-md border border-neutral-800/80
+                            rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neuttal-600 focus:outline-none
+                            focus:border-neutral-600 transition-colors' placeholder='John Doe'
+                            />
+                        </div>
+                        <div className='space-y-2'>
+                            <label className='text-xs font-mono text-neutral-500 uppercase'>Email Address</label>
+                            <input type="email" required value={formData.email}
+                            onChange={(e)=> setFormData({...formData, email:e.target.value})}
+                            className='w-full bg-neutral-900/30 backdrop-blur-md border border-neutral-800/80
+                            rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neuttal-600 focus:outline-none
+                            focus:border-neutral-600 transition-colors' placeholder='John@example.com'
+                            />
+                        </div>
+                        </div>
+                        <div className='space-y-2'>
+                            <label className='text-xs font-mono text-neutral-500 uppercase'>Message</label>
+                            <textarea rows="5" required value={formData.message}
+                            onChange={(e)=> setFormData({...formData, message:e.target.value})}
+                            className='w-full bg-neutral-900/30 backdrop-blur-md border border-neutral-800/80
+                            rounded-xl px-4 py-3 text-sm text-neutral-200 placeholder-neuttal-600 focus:outline-none
+                            focus:border-neutral-600 transition-colors' placeholder='Tell me about your project...'
+                            />
+                        </div>
+                        <button
+                        type='submit' className='px-6 py-3 bg-neutral-100 hover:bg-white text-neutral-950 text-sm
+                        font-medium rounded-xl transition-all duration-200 shadow-sm flex items-center justify-center space-x-2
+                        group'>
+                            <span>Send Message</span>
+                            <svg className='w-4 h-4 transform group-hover:translate-x-1 transition-transform'
+                            fill='none' viewBox='0 0 24 24'
+                            stroke='currentColor'>
+                                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2}
+                                d='M14 5l7 7m0 0l-7 7m7-7H3'></path>
+                            </svg>
+                        </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+  )
+}
+
+export default Contact
